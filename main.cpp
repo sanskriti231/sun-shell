@@ -9,6 +9,7 @@ using namespace std;
 int main()
 {
     string line;
+    int last_status;
     for(;;)
     {
         cout<<"$> ";
@@ -18,7 +19,7 @@ int main()
         string s;
         stringstream ss(line);
         vector<string> tokens;
-        while(getline(ss, s, ' ')){
+        while(ss >> s){
             tokens.push_back(s);
         }
 
@@ -46,6 +47,10 @@ int main()
         else{                               //parent process
             int status;
             waitpid(pid, &status, 0);
+
+            if(WIFEXITED(status))
+                last_status = WEXITSTATUS(status);
+            cout << "DEBUG: last_status = " << last_status << endl;
         }
 
         // for(auto x: tokens) cout<<x<<" ";
